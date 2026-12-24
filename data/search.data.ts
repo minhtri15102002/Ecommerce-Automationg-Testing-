@@ -1,0 +1,15 @@
+export const SEARCH = {
+  existing: 'iphone',
+  existingUpperCase: 'IPHONE',
+  existingPadded: '  iphone  ',
+  submittedWithEnter: 'macbook',
+  onlyInDescription: 'revolutionary',
+  noResult: 'zzzzqq',
+  empty: '',
+  whitespace: ' ',
+  veryLong: 'a'.repeat(300),
+  html: '<b>qa</b>',
+  sqlInjection: "' OR 1=1--",
+  unicode: 'điện thoại 📱',
+  withCategory: { category: 'Cameras', keyword: 'canon' },
+};

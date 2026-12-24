@@ -1,0 +1,276 @@
+﻿"Test Case ID","Module / Feature","Title / Scenario","Preconditions","Test Steps","Test Data","Expected Result","Priority","Status","Notes"
+"TC_HOME_001","Trang chủ","[Happy] Trang chủ tải thành công","Có kết nối Internet","1. Mở URL trang chủ
+2. Quan sát header, banner, các khối sản phẩm, footer","URL: /?route=common/home&language=en-gb","Trang trả HTTP 200, title ""Your Store"". Hiển thị logo, ô tìm kiếm, menu, banner, Top Trending Categories, Deals of the Day, Top Products, On Sale, footer","High","Pass",""
+"TC_HOME_002","Trang chủ","[Happy] Click logo quay về trang chủ","Khách chưa đăng nhập","1. Mở một trang sản phẩm
+2. Click logo LambdaTest Playground","product_id=28","Điều hướng về trang chủ","Medium","Not Run",""
+"TC_HOME_003","Trang chủ","[Happy] Banner carousel chuyển slide","Mở trang chủ trên trình duyệt","1. Click lần lượt các chấm tròn dưới banner
+2. Chờ banner tự chuyển","N/A","Slide đổi đúng theo chấm được chọn, không vỡ layout","Low","Not Run",""
+"TC_HOME_004","Trang chủ","[Happy] Danh mục Top Trending điều hướng đúng","Mở trang chủ trên trình duyệt","1. Click từng danh mục: Desktops, Laptops, Components, Tablets, Software, Phones, Cameras, MP3 Players","8 danh mục","Mỗi danh mục mở đúng trang có tiêu đề tương ứng","High","Pass","Đã mở trực tiếp URL đích của cả 8 danh mục, đều HTTP 200."
+"TC_HOME_005","Trang chủ","[Happy] Đồng hồ Deals of the Day đếm ngược","Mở trang chủ trên trình duyệt","1. Cuộn tới Deals of the Day
+2. Quan sát trong 10 giây","N/A","Giờ/phút/giây giảm dần mỗi giây, không âm","Low","Not Run",""
+"TC_HOME_006","Trang chủ","[Happy] Nút Add to Cart ở trang chủ thêm sản phẩm vào giỏ","Giỏ hàng trống; Mở trang chủ trên trình duyệt","1. Tại Deals of the Day, click ""Add to Cart"" của HTC Touch HD
+2. Mở giỏ hàng","HTC Touch HD","Sản phẩm được thêm vào giỏ với số lượng 1 và có thông báo thành công","High","Fail","Thực tế: nút chỉ mở trang chi tiết sản phẩm, giỏ vẫn trống."
+"TC_HOME_007","Trang chủ","[Happy] Giá ở trang chủ khớp giá ở trang chi tiết","Mở trang chủ trên trình duyệt","1. Ghi lại giá HTC Touch HD ở trang chủ
+2. Mở trang chi tiết, so sánh giá","HTC Touch HD (id 28); iPhone (id 40)","Hai nơi hiển thị cùng một mức giá, hoặc ghi rõ ""chưa gồm thuế""","High","Fail","Thực tế: trang chủ $120.00 / chi tiết $146.00; iPhone $101.00 / $123.20. Trang chủ hiển thị giá chưa thuế mà không ghi chú."
+"TC_HOME_008","Trang chủ","[Unhappy] Tất cả logo thương hiệu hiển thị được","Mở trang chủ trên trình duyệt","1. Cuộn tới Shop by Brand
+2. Kiểm tra từng logo","6 logo","Không có ảnh lỗi","Low","Fail","Thực tế: 3 ảnh không tải được: htc.png, hp.png, nikon.png."
+"TC_HOME_009","Trang chủ","[Happy] Click logo thương hiệu mở trang của thương hiệu","Mở trang chủ trên trình duyệt","1. Click logo Apple tại Shop by Brand","manufacturer_id=8","Mở trang liệt kê sản phẩm Apple","Medium","Fail","Thực tế: link dùng route product/manufacturer nên mở danh sách tất cả thương hiệu. Route đúng: product/manufacturer.info."
+"TC_HOME_010","Trang chủ","[Edge] Trang chủ hiển thị đúng trên mobile","Viewport 375x812","1. Mở trang chủ ở kích thước mobile
+2. Kiểm tra cuộn ngang, menu, ô tìm kiếm","375x812","Không có thanh cuộn ngang, nội dung không bị cắt, thao tác được menu","Medium","Pass","Không có cuộn ngang. Góp ý UX: menu không thu gọn (không có hamburger) nên chiếm nhiều chiều cao."
+"TC_HOME_011","Trang chủ","[Edge] Trang chủ hoạt động trên nhiều trình duyệt","Có Chrome, Firefox, Edge, Safari","1. Mở trang chủ trên từng trình duyệt
+2. So sánh hiển thị và menu","Phiên bản mới nhất","Giao diện và chức năng nhất quán","Medium","Not Run",""
+"TC_NAV_001","Header / Menu / Footer","[Happy] Mega Menu hiển thị và điều hướng đúng","Mở trang chủ trên trình duyệt","1. Mở Mega Menu
+2. Click lần lượt các mục Electronics, Mobile & Tablets, Media","N/A","Menu xổ xuống, mỗi mục mở đúng danh mục","Medium","Not Run",""
+"TC_NAV_002","Header / Menu / Footer","[Happy] Menu AddOns điều hướng đúng","Mở trang chủ trên trình duyệt","1. Mở AddOns
+2. Click All Brands, Deals & Specials, Compare Products","N/A","Mở đúng trang tương ứng","Medium","Not Run",""
+"TC_NAV_003","Header / Menu / Footer","[Happy] Menu Blog mở trang blog","Mở trang chủ trên trình duyệt","1. Click ""Blog"" trên menu","N/A","Mở trang danh sách bài viết blog","Medium","Fail","Thực tế: link dẫn tới trang About Us (information_id=4)."
+"TC_NAV_004","Header / Menu / Footer","[Happy] Menu Special liệt kê sản phẩm khuyến mãi","Mở trang chủ trên trình duyệt","1. Click ""Special""","N/A","Liệt kê các sản phẩm đang giảm giá như ở trang chủ","Medium","Fail","Thực tế: ""There are no special offer products to list."" trong khi trang chủ có khối On Sale và Deals of the Day."
+"TC_NAV_005","Header / Menu / Footer","[Happy] Footer: các trang thông tin mở được","Mở trang chủ trên trình duyệt","1. Click About Us, Delivery Information, Privacy Policy, Terms & Conditions, Site Map, Contact Us","6 link","Tất cả trả HTTP 200 với tiêu đề đúng","Medium","Pass",""
+"TC_NAV_006","Header / Menu / Footer","[Happy] Footer: Gift Certificates mở được","Mở trang chủ trên trình duyệt","1. Click ""Gift Certificates"" ở footer","route=account/voucher","Mở trang mua phiếu quà tặng","Medium","Fail","Thực tế: HTTP 404 ""The page you requested cannot be found!""."
+"TC_NAV_007","Header / Menu / Footer","[Unhappy] Truy cập URL không tồn tại","Không có","1. Mở URL với route không có thật
+2. Click Continue","route=error/nope","Hiển thị trang 404 thân thiện; Continue đưa về trang chủ","Medium","Pass","Đã xác nhận trang 404; chưa click Continue."
+"TC_SRCH_001","Tìm kiếm","[Happy] Tìm kiếm theo tên sản phẩm tồn tại","Mở trang chủ trên trình duyệt","1. Nhập từ khóa vào ô tìm kiếm
+2. Click Search","iphone","Hiển thị các sản phẩm có tên chứa từ khóa, đúng số lượng ở dòng ""Showing...""","High","Pass","Trả 4 kết quả cùng tên iPhone, cùng giá: dữ liệu bị trùng."
+"TC_SRCH_002","Tìm kiếm","[Happy] Tìm kiếm bằng phím Enter","Mở trang chủ trên trình duyệt","1. Nhập từ khóa
+2. Nhấn Enter","macbook","Kết quả giống khi click Search","Medium","Not Run",""
+"TC_SRCH_003","Tìm kiếm","[Happy] Tìm kiếm kèm danh mục ở header","Mở trang chủ trên trình duyệt","1. Chọn danh mục trong ""All Categories""
+2. Nhập từ khóa và click Search","Danh mục Cameras, từ khóa canon","Chỉ trả về sản phẩm thuộc danh mục đã chọn","Medium","Not Run","Mọi danh mục đang chứa cùng 75 sản phẩm nên cần dữ liệu test khác biệt."
+"TC_SRCH_004","Tìm kiếm","[Happy] Tìm trong mô tả sản phẩm","Đang ở trang Search","1. Nhập từ khóa chỉ có trong mô tả
+2. Tìm khi chưa tick
+3. Tick ""Search in product descriptions"" và tìm lại","revolutionary","Chưa tick: 0 kết quả. Đã tick: hiển thị sản phẩm có từ khóa trong mô tả","Medium","Pass","0 kết quả và 8 kết quả."
+"TC_SRCH_005","Tìm kiếm","[Unhappy] Tìm từ khóa không có kết quả","Mở trang chủ trên trình duyệt","1. Nhập từ khóa không tồn tại
+2. Click Search","zzzzqq","Hiển thị ""There is no product that matches the search criteria.""","High","Pass",""
+"TC_SRCH_006","Tìm kiếm","[Unhappy] Tìm kiếm với ô trống","Mở trang chủ trên trình duyệt","1. Để trống ô tìm kiếm
+2. Click Search","(rỗng)","Không lỗi; không trả sản phẩm hoặc yêu cầu nhập từ khóa","Medium","Pass","Trang Search mở bình thường, 0 sản phẩm."
+"TC_SRCH_007","Tìm kiếm","[Edge] Tìm kiếm không phân biệt hoa thường","Mở trang chủ trên trình duyệt","1. Tìm ""iphone""
+2. Tìm ""IPHONE""","iphone / IPHONE","Hai lần tìm trả cùng kết quả","Medium","Pass","Đều trả 4 kết quả."
+"TC_SRCH_008","Tìm kiếm","[Edge] Tìm kiếm chỉ có khoảng trắng","Mở trang chủ trên trình duyệt","1. Nhập khoảng trắng
+2. Click Search",""" ""","Xử lý như ô trống, không lỗi","Low","Pass",""
+"TC_SRCH_009","Tìm kiếm","[Edge] Tìm kiếm có khoảng trắng đầu/cuối","Mở trang chủ trên trình duyệt","1. Nhập từ khóa có khoảng trắng hai đầu
+2. Click Search","""  iphone  ""","Khoảng trắng được bỏ, kết quả giống ""iphone""","Low","Not Run",""
+"TC_SRCH_010","Tìm kiếm","[Edge] Tìm kiếm chuỗi rất dài","Mở trang chủ trên trình duyệt","1. Nhập chuỗi 300 ký tự
+2. Click Search","""a"" x 300","Trang không lỗi 500, không vỡ layout","Low","Not Run","Đã xác nhận HTTP 200, 0 kết quả; layout chưa kiểm tra."
+"TC_SRCH_011","Tìm kiếm","[Edge] Tìm kiếm với thẻ HTML (XSS)","Mở trang chủ trên trình duyệt","1. Nhập thẻ HTML
+2. Click Search","<b>qa</b>","Chuỗi hiển thị dạng text, không được render thành HTML","High","Pass","Tiêu đề trang đã escape đúng."
+"TC_SRCH_012","Tìm kiếm","[Edge] Tìm kiếm với chuỗi SQL Injection","Mở trang chủ trên trình duyệt","1. Nhập chuỗi SQL
+2. Click Search","' OR 1=1--","Không lộ lỗi SQL, không trả toàn bộ sản phẩm","High","Pass","0 kết quả, không lỗi."
+"TC_SRCH_013","Tìm kiếm","[Edge] Tìm kiếm tiếng Việt có dấu và emoji","Mở trang chủ trên trình duyệt","1. Nhập từ khóa Unicode
+2. Click Search","điện thoại 📱","Không lỗi, từ khóa hiển thị đúng ký tự","Low","Not Run",""
+"TC_CAT_001","Danh mục / Danh sách sản phẩm","[Happy] Hiển thị danh sách sản phẩm của danh mục","Không có","1. Mở danh mục Components","path=25","Hiển thị tên, giá sản phẩm và ""Showing 1 to 10 of 75 (8 Pages)""","High","Pass",""
+"TC_CAT_002","Danh mục / Danh sách sản phẩm","[Happy] Sắp xếp giá tăng dần","Đang ở danh mục Components","1. Chọn Sort By: Price (Low > High)","path=25","Giá các sản phẩm tăng dần","High","Pass","Đã kiểm tra trang 1: $98.00 đến $122.00."
+"TC_CAT_003","Danh mục / Danh sách sản phẩm","[Happy] Sắp xếp giá giảm dần","Đang ở danh mục Components","1. Chọn Sort By: Price (High > Low)","path=25","Giá các sản phẩm giảm dần","High","Pass","Đã kiểm tra trang 1: $2,000.00 đến $242.00."
+"TC_CAT_004","Danh mục / Danh sách sản phẩm","[Happy] Sắp xếp theo tên A-Z và Z-A","Đang ở danh mục Components","1. Chọn Name (A - Z)
+2. Chọn Name (Z - A)","path=25","Thứ tự tên đúng theo lựa chọn","Medium","Not Run",""
+"TC_CAT_005","Danh mục / Danh sách sản phẩm","[Happy] Đổi số sản phẩm mỗi trang","Đang ở danh mục Components","1. Chọn Show: 25","limit=25","""Showing 1 to 25 of 75 (3 Pages)""","Medium","Pass",""
+"TC_CAT_006","Danh mục / Danh sách sản phẩm","[Happy] Chuyển trang","Đang ở danh mục Components","1. Click trang 2","page=2","""Showing 11 to 20 of 75 (8 Pages)""","High","Pass",""
+"TC_CAT_007","Danh mục / Danh sách sản phẩm","[Happy] Chuyển chế độ Grid / List","Đang ở danh mục Components","1. Click biểu tượng List
+2. Click biểu tượng Grid
+3. Tải lại trang","N/A","Layout đổi đúng; thông tin sản phẩm không bị mất","Low","Not Run",""
+"TC_CAT_008","Danh mục / Danh sách sản phẩm","[Happy] Refine Search theo danh mục con","Đang ở danh mục Components","1. Click ""Monitors"" trong Refine Search","Monitors (75)","Mở danh mục Monitors, số sản phẩm khớp số trong ngoặc","Medium","Not Run",""
+"TC_CAT_009","Danh mục / Danh sách sản phẩm","[Unhappy] Mở danh mục không tồn tại","Không có","1. Mở URL với path không có thật","path=99999","Hiển thị trang 404","Medium","Pass",""
+"TC_CAT_010","Danh mục / Danh sách sản phẩm","[Edge] Trang cuối có số sản phẩm lẻ","Đang ở danh mục Components","1. Mở trang 8","page=8","Hiển thị 5 sản phẩm, ""Showing 71 to 75 of 75 (8 Pages)""","Low","Pass",""
+"TC_CAT_011","Danh mục / Danh sách sản phẩm","[Edge] Số trang vượt giới hạn","Không có","1. Mở URL với page rất lớn","path=25&page=9999","Có thông báo không có sản phẩm hoặc chuyển về trang hợp lệ","Low","Fail","Thực tế: HTTP 200 nhưng vùng sản phẩm trống, không có thông báo."
+"TC_CAT_012","Danh mục / Danh sách sản phẩm","[Edge] Tham số page/limit âm hoặc không phải số","Không có","1. Sửa URL lần lượt theo dữ liệu test","page=-1; page=abc; limit=-5; limit=abc","Không lỗi 500, dùng giá trị mặc định","Medium","Not Run",""
+"TC_PDP_001","Chi tiết sản phẩm","[Happy] Hiển thị đầy đủ thông tin sản phẩm","Không có","1. Mở trang HTC Touch HD","product_id=28","Hiển thị Brand: HTC, Product Code: Product 1, In Stock, giá $146.00, Ex Tax $120.00, mô tả","High","Pass",""
+"TC_PDP_002","Chi tiết sản phẩm","[Happy] Xem ảnh sản phẩm phóng to","Đang ở trang HTC Touch HD","1. Click ảnh chính
+2. Click từng ảnh thumbnail
+3. Đóng","N/A","Ảnh mở phóng to, chuyển ảnh và đóng được","Low","Not Run",""
+"TC_PDP_003","Chi tiết sản phẩm","[Happy] Thêm sản phẩm vào giỏ với số lượng mặc định","Đang ở trang HTC Touch HD","1. Giữ Qty = 1
+2. Click Add to Cart","Qty = 1","Hiện ""Success: You have added HTC Touch HD to your shopping cart!""; giỏ có 1 sản phẩm","High","Pass","Đã kiểm tra trên giao diện."
+"TC_PDP_004","Chi tiết sản phẩm","[Happy] Thêm sản phẩm với số lượng lớn hơn 1","Giỏ trống","1. Mở Nikon D300
+2. Nhập Qty = 3
+3. Click Add to Cart
+4. Mở giỏ","product_id=31, Qty = 3","Giỏ có Nikon D300 số lượng 3","High","Pass","Kiểm tra ở mức request."
+"TC_PDP_005","Chi tiết sản phẩm","[Happy] Thêm sản phẩm có tùy chọn bắt buộc","Không có","1. Mở Canon EOS 5D
+2. Chọn Size
+3. Click Add to Cart","product_id=30","Có giá trị Size để chọn; thêm vào giỏ thành công","High","Fail","Thực tế: dropdown Size chỉ có ""--- Please Select ---"" nên không thể mua. Apple Cinema 30"" (id 42) bị tương tự."
+"TC_PDP_006","Chi tiết sản phẩm","[Unhappy] Thêm sản phẩm khi chưa chọn tùy chọn bắt buộc","Không có","1. Mở Canon EOS 5D
+2. Không chọn Size
+3. Click Add to Cart","product_id=30","Hiện lỗi ""Size required!""; không thêm vào giỏ","High","Pass","Kiểm tra ở mức request."
+"TC_PDP_007","Chi tiết sản phẩm","[Unhappy] Số lượng = 0","Giỏ trống","1. Mở Nikon D300
+2. Nhập Qty = 0
+3. Click Add to Cart","Qty = 0","Báo lỗi số lượng không hợp lệ; không thêm vào giỏ","High","Fail","Thực tế: báo Success nhưng giỏ vẫn trống. Kiểm tra ở mức request."
+"TC_PDP_008","Chi tiết sản phẩm","[Unhappy] Số lượng âm","Giỏ trống","1. Nhập Qty = -1
+2. Click Add to Cart","Qty = -1","Báo lỗi số lượng không hợp lệ","High","Fail","Thực tế: báo Success nhưng giỏ vẫn trống. Kiểm tra ở mức request."
+"TC_PDP_009","Chi tiết sản phẩm","[Unhappy] Số lượng là chữ","Giỏ trống","1. Nhập Qty = abc
+2. Click Add to Cart","Qty = abc","Báo lỗi số lượng không hợp lệ","Medium","Fail","Thực tế: báo Success nhưng giỏ vẫn trống. Kiểm tra ở mức request."
+"TC_PDP_010","Chi tiết sản phẩm","[Unhappy] Số lượng để trống","Giỏ trống","1. Xóa trống Qty
+2. Click Add to Cart","(rỗng)","Báo lỗi hoặc dùng số lượng mặc định 1","Medium","Fail","Thực tế: báo Success nhưng giỏ vẫn trống. Kiểm tra ở mức request."
+"TC_PDP_011","Chi tiết sản phẩm","[Edge] Số lượng thập phân","Giỏ trống","1. Nhập Qty = 1.5
+2. Click Add to Cart","Qty = 1.5","Báo lỗi, không tự làm tròn mà không thông báo","Medium","Fail","Thực tế: báo Success và tự đổi thành 1. Kiểm tra ở mức request."
+"TC_PDP_012","Chi tiết sản phẩm","[Edge] Số lượng vượt tồn kho","Giỏ trống","1. Mở iPod Nano
+2. Nhập Qty rất lớn
+3. Add to Cart rồi mở giỏ","Qty = 99999999","Giỏ cảnh báo không đủ hàng và không cho đặt hàng","High","Pass","Giỏ đánh dấu *** và hiện cảnh báo. Góp ý: nên chặn ngay ở trang sản phẩm."
+"TC_PDP_013","Chi tiết sản phẩm","[Edge] Thêm sản phẩm hết hàng","Không có","1. Mở MacBook Air (Out Of Stock)
+2. Click Add to Cart
+3. Mở Checkout","product_id=44","Không thể checkout; người dùng được báo hết hàng","High","Pass","Vẫn cho thêm vào giỏ, nhưng mở Checkout bị chuyển về giỏ hàng."
+"TC_PDP_014","Chi tiết sản phẩm","[Unhappy] Mở sản phẩm không tồn tại","Không có","1. Mở URL với product_id không có thật","product_id=99999","Hiển thị trang 404","Medium","Pass",""
+"TC_PDP_015","Chi tiết sản phẩm","[Edge] product_id không phải số","Không có","1. Mở URL với product_id là chữ","product_id=abc","Hiển thị trang 404, không lộ thông tin hệ thống","High","Fail","Thực tế: hiện lỗi PHP kèm đường dẫn server (/var/www/html/oc/...) và backtrace. Rủi ro bảo mật."
+"TC_PDP_016","Chi tiết sản phẩm","[Edge] Title trình duyệt khớp tên sản phẩm","Không có","1. Mở Canon EOS 5D
+2. Xem title của tab","product_id=30","Title là ""Canon EOS 5D""","Low","Fail","Thực tế: title là ""sdf""."
+"TC_REV_001","Đánh giá sản phẩm","[Happy] Gửi đánh giá hợp lệ","Đang ở tab Reviews của sản phẩm","1. Nhập tên, nội dung
+2. Chọn Rating
+3. Click Continue","Tên: QA Tester; nội dung 50 ký tự; Rating 5","Hiện thông báo cảm ơn; đánh giá chờ duyệt","Medium","Not Run",""
+"TC_REV_002","Đánh giá sản phẩm","[Unhappy] Gửi đánh giá không chọn Rating","Đang ở tab Reviews","1. Nhập tên và nội dung hợp lệ
+2. Không chọn Rating
+3. Click Continue","N/A","Báo lỗi yêu cầu chọn Rating","Medium","Not Run",""
+"TC_REV_003","Đánh giá sản phẩm","[Unhappy] Gửi đánh giá để trống tên","Đang ở tab Reviews","1. Để trống Your Name
+2. Nhập các trường còn lại
+3. Click Continue","N/A","Báo lỗi ở trường tên, không gửi","Medium","Not Run",""
+"TC_REV_004","Đánh giá sản phẩm","[Edge] Nội dung đánh giá ở giá trị biên","Đang ở tab Reviews","1. Gửi lần lượt với độ dài theo dữ liệu test","24, 25, 1000, 1001 ký tự","25 và 1000 được chấp nhận; 24 và 1001 báo lỗi","Low","Not Run","Giới hạn 25-1000 là mặc định OpenCart. Nội dung/giới hạn lỗi cần đối chiếu với spec."
+"TC_REV_005","Đánh giá sản phẩm","[Edge] Nội dung đánh giá chứa HTML/script","Đang ở tab Reviews","1. Nhập nội dung chứa thẻ script
+2. Gửi
+3. Xem lại sau khi duyệt","<script>alert(1)</script> + text đủ độ dài","Nội dung hiển thị dạng text, script không chạy","High","Not Run",""
+"TC_CART_001","Giỏ hàng","[Happy] Hiển thị giỏ hàng trống","Giỏ trống","1. Mở Shopping Cart","N/A","Hiện ""Your shopping cart is empty!"" và nút Continue","Medium","Pass",""
+"TC_CART_002","Giỏ hàng","[Happy] Badge số lượng trên icon giỏ cập nhật","Giỏ trống","1. Thêm 1 sản phẩm
+2. Quan sát badge ở header
+3. Tải lại trang","HTC Touch HD","Badge hiển thị đúng số sản phẩm trong giỏ","High","Fail","Thực tế: badge luôn là 0, kể cả khi mở trang giỏ hàng đang có sản phẩm."
+"TC_CART_003","Giỏ hàng","[Happy] Thêm cùng sản phẩm nhiều lần","Giỏ trống","1. Thêm Nikon D300 Qty 2
+2. Thêm tiếp Qty 1
+3. Mở giỏ","product_id=31","Gộp thành 1 dòng, số lượng 3","Medium","Pass",""
+"TC_CART_004","Giỏ hàng","[Happy] Cập nhật số lượng trong giỏ","Giỏ có Nikon D300","1. Đổi Quantity thành 5
+2. Click Update","Qty = 5","Hiện ""Success: You have modified your shopping cart!""; số lượng và tổng tiền cập nhật","High","Pass","Số lượng cập nhật đúng; sai lệch tổng tiền dòng xem case kế tiếp."
+"TC_CART_005","Giỏ hàng","[Happy] Tổng tiền từng dòng = đơn giá x số lượng","Giỏ có Nikon D300 Qty 3","1. Mở giỏ
+2. So sánh Total với Unit Price x Quantity","$98.00 x 3","Total = $294.00","High","Fail","Thực tế: $290.00 (Qty 5: $482.00 thay vì $490.00). Eco Tax $2 chỉ cộng 1 lần/dòng."
+"TC_CART_006","Giỏ hàng","[Happy] Tổng các dòng khớp Total của đơn","Giỏ có HTC Touch HD x1, Nikon D300 x2","1. Cộng cột Total của các dòng
+2. So sánh với Total cuối bảng","N/A","Hai số bằng nhau","High","Fail","Thực tế: các dòng cộng lại $340.00 ($146 + $194) nhưng Total là $342.00."
+"TC_CART_007","Giỏ hàng","[Happy] Xóa sản phẩm khỏi giỏ","Giỏ có sản phẩm","1. Click nút Remove của sản phẩm","N/A","Sản phẩm bị xóa; giỏ trống nếu là sản phẩm cuối","High","Pass","Kiểm tra ở mức request."
+"TC_CART_008","Giỏ hàng","[Edge] Cập nhật số lượng = 0","Giỏ có 1 sản phẩm","1. Đổi Quantity thành 0
+2. Click Update","Qty = 0","Sản phẩm bị xóa khỏi giỏ hoặc báo lỗi rõ ràng","Medium","Pass","Sản phẩm bị xóa khỏi giỏ."
+"TC_CART_009","Giỏ hàng","[Unhappy] Cập nhật số lượng âm","Giỏ có sản phẩm Qty 2","1. Đổi Quantity thành -3
+2. Click Update","Qty = -3","Báo lỗi số lượng không hợp lệ","Medium","Fail","Thực tế: báo Success nhưng số lượng không đổi."
+"TC_CART_010","Giỏ hàng","[Edge] Giỏ hàng được giữ sau khi tải lại trang","Giỏ có sản phẩm","1. Tải lại trang (F5)
+2. Mở tab mới tới giỏ hàng","N/A","Sản phẩm vẫn còn trong giỏ","Medium","Not Run",""
+"TC_CART_011","Giỏ hàng","[Edge] Giỏ hàng của khách được giữ khi đăng nhập","Khách có 1 sản phẩm trong giỏ","1. Đăng nhập
+2. Mở giỏ hàng","Tài khoản test","Sản phẩm của khách được gộp vào giỏ của tài khoản","High","Not Run",""
+"TC_CART_012","Giỏ hàng","[Edge] Sửa giỏ hàng ở hai tab","Giỏ có 1 sản phẩm, mở ở 2 tab","1. Tab A xóa sản phẩm
+2. Tab B đổi số lượng và click Update","N/A","Tab B không lỗi, giỏ đồng bộ trạng thái mới","Low","Not Run",""
+"TC_CPN_001","Coupon / Ước tính phí ship","[Happy] Áp dụng mã SAVE60 quảng cáo trên banner","Giỏ có sản phẩm","1. Mở ""Use Coupon Code""
+2. Nhập SAVE60
+3. Click Apply Coupon","SAVE60","Áp dụng thành công, tổng tiền giảm theo khuyến mãi","High","Fail","Thực tế: ""Coupon is either invalid, expired or reached its usage limit!"" dù mã hiển thị trên mọi trang."
+"TC_CPN_002","Coupon / Ước tính phí ship","[Unhappy] Áp dụng mã không tồn tại","Giỏ có sản phẩm","1. Nhập mã sai
+2. Click Apply Coupon","INVALID123","Báo lỗi coupon không hợp lệ, tổng tiền không đổi","High","Pass",""
+"TC_CPN_003","Coupon / Ước tính phí ship","[Unhappy] Áp dụng khi để trống mã","Giỏ có sản phẩm","1. Để trống
+2. Click Apply Coupon","(rỗng)","Báo lỗi, tổng tiền không đổi","Medium","Pass","Dùng chung thông báo với mã sai; nên yêu cầu nhập mã."
+"TC_CPN_004","Coupon / Ước tính phí ship","[Happy] Gỡ coupon đã áp dụng","Đã áp dụng coupon hợp lệ","1. Click Remove tại phần coupon","Coupon hợp lệ do admin cấp","Coupon bị gỡ, tổng tiền trở về ban đầu","Medium","Not Run","Cần có coupon hợp lệ."
+"TC_CPN_005","Coupon / Ước tính phí ship","[Happy] Ước tính phí ship hợp lệ","Giỏ có sản phẩm","1. Chọn Country, Region, nhập Post Code
+2. Click Get Quotes","United Kingdom, SW1A 1AA","Hiển thị Flat Shipping Rate $8.00","Medium","Pass","Kiểm tra ở mức request."
+"TC_CPN_006","Coupon / Ước tính phí ship","[Unhappy] Ước tính phí ship không chọn quốc gia","Giỏ có sản phẩm","1. Để Country là ""Please Select""
+2. Click Get Quotes","N/A","Hiện ""Please select a country!""","Medium","Pass",""
+"TC_CPN_007","Coupon / Ước tính phí ship","[Unhappy] Ước tính phí ship thiếu Post Code bắt buộc","Giỏ có sản phẩm","1. Chọn United Kingdom và Region
+2. Để trống Post Code
+3. Click Get Quotes","United Kingdom","Hiện ""Postcode must be between 2 and 10 characters!""","Medium","Pass",""
+"TC_REG_001","Đăng ký tài khoản","[Happy] Đăng ký với dữ liệu hợp lệ","Khách chưa đăng nhập","1. Mở Register
+2. Nhập First Name, Last Name, E-Mail, Password
+3. Tick Privacy Policy
+4. Click Continue","Email test chưa đăng ký; mật khẩu test hợp lệ","Tạo tài khoản thành công, chuyển tới trang xác nhận, đã đăng nhập","High","Not Run",""
+"TC_REG_002","Đăng ký tài khoản","[Happy] Đăng ký có chọn nhận Newsletter","Khách chưa đăng nhập","1. Nhập dữ liệu hợp lệ
+2. Bật Newsletter
+3. Đăng ký
+4. Mở mục Newsletter trong tài khoản","N/A","Trạng thái Newsletter là đã đăng ký","Low","Not Run",""
+"TC_REG_003","Đăng ký tài khoản","[Unhappy] Bỏ trống tất cả trường bắt buộc","Khách chưa đăng nhập","1. Không nhập gì
+2. Click Continue","N/A","Báo lỗi ở từng trường bắt buộc và yêu cầu đồng ý Privacy Policy","High","Not Run",""
+"TC_REG_004","Đăng ký tài khoản","[Unhappy] Email sai định dạng","Khách chưa đăng nhập","1. Nhập email sai
+2. Các trường khác hợp lệ
+3. Click Continue","abc; abc@; @test.com; a b@test.com","Báo lỗi email không hợp lệ, không tạo tài khoản","High","Not Run",""
+"TC_REG_005","Đăng ký tài khoản","[Unhappy] Email đã được đăng ký","Đã có tài khoản test","1. Đăng ký lại bằng email đó","Email đã tồn tại","Báo lỗi email đã được đăng ký","High","Not Run",""
+"TC_REG_006","Đăng ký tài khoản","[Unhappy] Không đồng ý Privacy Policy","Khách chưa đăng nhập","1. Nhập dữ liệu hợp lệ
+2. Không tick Privacy Policy
+3. Click Continue","N/A","Báo lỗi cần đồng ý Privacy Policy, không tạo tài khoản","High","Not Run",""
+"TC_REG_007","Đăng ký tài khoản","[Edge] Độ dài First Name / Last Name ở biên","Khách chưa đăng nhập","1. Đăng ký lần lượt với độ dài theo dữ liệu test","1, 32, 33 ký tự","1 và 32 được chấp nhận; 33 báo lỗi","Medium","Not Run","Giới hạn 1-32 là mặc định OpenCart. Nội dung/giới hạn lỗi cần đối chiếu với spec."
+"TC_REG_008","Đăng ký tài khoản","[Edge] Độ dài mật khẩu ở biên","Khách chưa đăng nhập","1. Đăng ký với mật khẩu ngắn hơn, bằng và dài hơn giới hạn","min-1, min, max, max+1","min và max được chấp nhận; min-1 và max+1 báo lỗi","High","Not Run","Cần xác nhận min/max theo cấu hình site."
+"TC_REG_009","Đăng ký tài khoản","[Edge] Email trùng nhưng khác hoa/thường","Đã có tài khoản test","1. Đăng ký bằng email đó viết hoa","EMAIL@ so với email@","Báo email đã tồn tại","Medium","Not Run",""
+"TC_REG_010","Đăng ký tài khoản","[Edge] Double click nút Continue","Khách chưa đăng nhập","1. Nhập dữ liệu hợp lệ
+2. Double click Continue thật nhanh","N/A","Chỉ tạo 1 tài khoản, không lỗi","Medium","Not Run",""
+"TC_LOGIN_001","Đăng nhập / Quên mật khẩu","[Happy] Đăng nhập với thông tin đúng","Đã có tài khoản test","1. Mở Login
+2. Nhập E-Mail và Password
+3. Click Login","Tài khoản test","Chuyển tới trang My Account","High","Not Run",""
+"TC_LOGIN_002","Đăng nhập / Quên mật khẩu","[Happy] Đăng xuất","Đã đăng nhập bằng tài khoản test","1. Mở My account
+2. Click Logout","N/A","Đăng xuất thành công; mở lại trang My Account phải đăng nhập","High","Not Run",""
+"TC_LOGIN_003","Đăng nhập / Quên mật khẩu","[Unhappy] Sai mật khẩu","Đã có tài khoản test","1. Nhập đúng email, sai mật khẩu
+2. Click Login","Mật khẩu sai","Báo lỗi không khớp email/mật khẩu, không nói rõ trường nào sai","High","Not Run",""
+"TC_LOGIN_004","Đăng nhập / Quên mật khẩu","[Unhappy] Email chưa đăng ký","Khách chưa đăng nhập","1. Nhập email chưa đăng ký
+2. Click Login","N/A","Báo cùng một lỗi như khi sai mật khẩu","High","Not Run",""
+"TC_LOGIN_005","Đăng nhập / Quên mật khẩu","[Unhappy] Để trống email và mật khẩu","Khách chưa đăng nhập","1. Click Login","N/A","Báo lỗi, không đăng nhập","High","Not Run",""
+"TC_LOGIN_006","Đăng nhập / Quên mật khẩu","[Unhappy] Đăng nhập sai nhiều lần liên tiếp","Đã có tài khoản test riêng cho case này","1. Đăng nhập sai liên tiếp tới khi vượt giới hạn","6 lần","Tài khoản bị khóa tạm thời kèm thông báo","High","Not Run","Số lần cho phép cần xác nhận với cấu hình."
+"TC_LOGIN_007","Đăng nhập / Quên mật khẩu","[Edge] SQL Injection ở form đăng nhập","Khách chưa đăng nhập","1. Nhập chuỗi SQL vào email
+2. Click Login","' OR '1'='1","Không đăng nhập được, không lộ lỗi SQL","High","Not Run",""
+"TC_LOGIN_008","Đăng nhập / Quên mật khẩu","[Edge] Bấm Back sau khi đăng xuất","Đã đăng nhập bằng tài khoản test","1. Đăng xuất
+2. Bấm Back của trình duyệt
+3. Tải lại trang","N/A","Không xem được dữ liệu tài khoản","Medium","Not Run",""
+"TC_LOGIN_009","Đăng nhập / Quên mật khẩu","[Unhappy] Truy cập trang tài khoản khi chưa đăng nhập","Khách chưa đăng nhập","1. Mở lần lượt Wishlist, Order History, Returns, Newsletter","N/A","Chuyển hướng tới trang Login","High","Pass","Cả 4 trang đều chuyển hướng đúng."
+"TC_LOGIN_010","Đăng nhập / Quên mật khẩu","[Happy] Quên mật khẩu với email hợp lệ","Đã có tài khoản test","1. Mở Forgotten Password
+2. Nhập email
+3. Click Continue","Email test có hộp thư đọc được","Hiện thông báo và nhận được email đặt lại mật khẩu","High","Not Run",""
+"TC_LOGIN_011","Đăng nhập / Quên mật khẩu","[Unhappy] Quên mật khẩu với email chưa đăng ký","Khách chưa đăng nhập","1. Nhập email chưa đăng ký
+2. Click Continue","N/A","Hiện thông báo phù hợp, không gửi email và không làm lộ email nào đã đăng ký","Medium","Not Run",""
+"TC_ACC_001","Tài khoản của tôi","[Happy] Sửa thông tin cá nhân","Đã đăng nhập bằng tài khoản test","1. Mở Edit Information
+2. Đổi First Name
+3. Lưu","N/A","Lưu thành công, thông tin mới hiển thị khi mở lại","Medium","Not Run",""
+"TC_ACC_002","Tài khoản của tôi","[Happy] Đổi mật khẩu","Đã đăng nhập bằng tài khoản test","1. Mở Password
+2. Nhập mật khẩu mới và xác nhận
+3. Đăng xuất, đăng nhập bằng mật khẩu mới","N/A","Mật khẩu mới dùng được, mật khẩu cũ bị từ chối","High","Not Run",""
+"TC_ACC_003","Tài khoản của tôi","[Unhappy] Đổi mật khẩu với xác nhận không khớp","Đã đăng nhập bằng tài khoản test","1. Nhập hai mật khẩu khác nhau
+2. Lưu","N/A","Báo lỗi xác nhận không khớp, mật khẩu không đổi","High","Not Run",""
+"TC_ACC_004","Tài khoản của tôi","[Happy] Thêm địa chỉ mới","Đã đăng nhập bằng tài khoản test","1. Mở Address Book
+2. Thêm địa chỉ hợp lệ
+3. Lưu","N/A","Địa chỉ mới xuất hiện trong danh sách","Medium","Not Run",""
+"TC_ACC_005","Tài khoản của tôi","[Unhappy] Thêm địa chỉ thiếu trường bắt buộc","Đã đăng nhập bằng tài khoản test","1. Để trống Address 1 và City
+2. Lưu","N/A","Báo lỗi ở từng trường, không lưu","Medium","Not Run",""
+"TC_ACC_006","Tài khoản của tôi","[Edge] Xem đơn hàng của người dùng khác","Đã đăng nhập bằng tài khoản test","1. Mở chi tiết một đơn của mình
+2. Đổi order_id trên URL sang đơn của tài khoản test khác","Hai tài khoản test","Không xem được đơn của người khác","High","Not Run","Chỉ dùng hai tài khoản test do nhóm QA tạo."
+"TC_WISH_001","Wishlist / So sánh sản phẩm","[Happy] Thêm sản phẩm vào Wishlist","Đã đăng nhập bằng tài khoản test","1. Mở HTC Touch HD
+2. Click icon trái tim
+3. Mở Wish List","product_id=28","Sản phẩm xuất hiện trong Wish List","Medium","Not Run",""
+"TC_WISH_002","Wishlist / So sánh sản phẩm","[Happy] Xóa sản phẩm khỏi Wishlist","Đã đăng nhập, Wishlist có sản phẩm","1. Mở Wish List
+2. Click Remove","N/A","Sản phẩm bị xóa khỏi danh sách","Low","Not Run",""
+"TC_WISH_003","Wishlist / So sánh sản phẩm","[Unhappy] Thêm Wishlist khi chưa đăng nhập","Khách chưa đăng nhập","1. Mở HTC Touch HD
+2. Click icon trái tim","product_id=28","Hiện thông báo cần login hoặc tạo tài khoản","Medium","Pass","Kiểm tra ở mức request."
+"TC_WISH_004","Wishlist / So sánh sản phẩm","[Happy] So sánh nhiều sản phẩm","Khách chưa đăng nhập","1. Thêm Nikon D300 và iPhone vào so sánh
+2. Mở Product Comparison","id 31, 40","Bảng so sánh hiển thị giá, model, brand, tồn kho của từng sản phẩm","Medium","Pass","Kiểm tra với 4 sản phẩm."
+"TC_WISH_005","Wishlist / So sánh sản phẩm","[Unhappy] Mở trang so sánh khi chưa chọn sản phẩm","Khách chưa đăng nhập","1. Mở Product Comparison","N/A","Hiện ""You have not chosen any products to compare.""","Low","Pass",""
+"TC_WISH_006","Wishlist / So sánh sản phẩm","[Edge] Thêm sản phẩm thứ 5 vào so sánh","Đã có 4 sản phẩm trong so sánh","1. Thêm sản phẩm thứ 5
+2. Mở Product Comparison","id 28, 31, 32, 40, rồi 41","Tối đa 4 sản phẩm; người dùng được báo khi có sản phẩm bị loại","Low","Not Run","Đã xác nhận giới hạn 4 và sản phẩm thêm đầu tiên bị loại; chưa kiểm tra nội dung thông báo."
+"TC_CHK_001","Checkout","[Happy] Đặt hàng với tư cách khách","Giỏ có sản phẩm còn hàng","1. Mở Checkout, chọn Guest Checkout
+2. Nhập thông tin và địa chỉ, click Continue
+3. Chọn shipping method, payment method
+4. Click Confirm Order","Dữ liệu test; phương thức thanh toán không trừ tiền thật","Đặt hàng thành công, hiện trang xác nhận, giỏ trống","High","Not Run","Chưa đặt đơn thật trên site."
+"TC_CHK_002","Checkout","[Happy] Đặt hàng khi đã đăng nhập","Đã đăng nhập, có địa chỉ, giỏ có hàng","1. Mở Checkout
+2. Chọn địa chỉ có sẵn
+3. Chọn shipping và payment
+4. Confirm Order","N/A","Đặt hàng thành công; đơn xuất hiện trong Order History","High","Not Run",""
+"TC_CHK_003","Checkout","[Happy] Đăng ký tài khoản ngay tại Checkout","Khách, giỏ có hàng","1. Chọn Register Account
+2. Nhập thông tin, mật khẩu, tick Privacy Policy
+3. Hoàn tất đơn","N/A","Tạo tài khoản và đặt hàng thành công","High","Not Run",""
+"TC_CHK_004","Checkout","[Happy] Phí ship được cộng vào tổng đơn","Giỏ có hàng, đã nhập địa chỉ","1. Chọn Flat Shipping Rate
+2. Xem phần tổng tiền","Flat Rate","Tổng tiền gồm Sub-Total, phí ship, Eco Tax, VAT và cộng đúng","High","Not Run",""
+"TC_CHK_005","Checkout","[Happy] Đổi quốc gia cập nhật Region / State","Đang ở Checkout","1. Đổi Country
+2. Mở dropdown Region / State","Viet Nam","Danh sách Region đổi đúng theo quốc gia","Medium","Not Run",""
+"TC_CHK_006","Checkout","[Unhappy] Mở Checkout khi giỏ trống","Giỏ trống","1. Mở URL Checkout","route=checkout/checkout","Chuyển về giỏ hàng với thông báo giỏ trống","High","Pass",""
+"TC_CHK_007","Checkout","[Unhappy] Bỏ trống trường bắt buộc","Đang ở Checkout, Guest Checkout","1. Để trống First Name, Last Name, E-Mail, Address 1, City
+2. Click Continue","N/A","Báo lỗi ở từng trường, không đi tiếp","High","Not Run",""
+"TC_CHK_008","Checkout","[Unhappy] Email sai định dạng ở Checkout","Đang ở Checkout, Guest Checkout","1. Nhập email sai
+2. Click Continue","abc@","Báo lỗi email không hợp lệ","High","Not Run",""
+"TC_CHK_009","Checkout","[Unhappy] Chưa chọn phương thức ship / thanh toán","Đã nhập địa chỉ","1. Không chọn shipping và payment
+2. Kiểm tra nút Confirm Order","N/A","Không thể đặt hàng","High","Not Run",""
+"TC_CHK_010","Checkout","[Edge] Bấm Confirm Order nhiều lần","Đã điền đủ thông tin","1. Double click Confirm Order thật nhanh","N/A","Chỉ tạo 1 đơn hàng","High","Not Run",""
+"TC_CHK_011","Checkout","[Edge] Mất mạng khi xác nhận đơn","Đã điền đủ thông tin","1. Bật chế độ Offline trong DevTools
+2. Click Confirm Order
+3. Bật mạng, thử lại","N/A","Có thông báo lỗi; thử lại không tạo đơn trùng","Medium","Not Run",""
+"TC_CHK_012","Checkout","[Edge] Sản phẩm hết hàng trong giỏ khi checkout","Giỏ có sản phẩm hết hàng","1. Thêm MacBook Air vào giỏ
+2. Mở Checkout","product_id=44","Bị chuyển về giỏ hàng, không đặt được","High","Pass",""
+"TC_CHK_013","Checkout","[Edge] Ghi chú đơn hàng rất dài / có ký tự đặc biệt","Đã chọn payment method","1. Nhập ghi chú
+2. Hoàn tất đơn","2000 ký tự, emoji, <b>test</b>","Lưu đúng hoặc báo giới hạn; HTML hiển thị dạng text","Low","Not Run",""
+"TC_CONT_001","Liên hệ / Newsletter","[Happy] Gửi form liên hệ hợp lệ","Khách chưa đăng nhập","1. Mở Contact Us
+2. Nhập tên, email, nội dung
+3. Click Submit","Dữ liệu test; nội dung 50 ký tự","Hiện thông báo gửi thành công","Medium","Not Run",""
+"TC_CONT_002","Liên hệ / Newsletter","[Unhappy] Bỏ trống toàn bộ form liên hệ","Khách chưa đăng nhập","1. Mở Contact Us
+2. Click Submit","N/A","Báo lỗi ở tên, email và nội dung","Medium","Not Run",""
+"TC_CONT_003","Liên hệ / Newsletter","[Unhappy] Form liên hệ với email sai định dạng","Khách chưa đăng nhập","1. Nhập email sai
+2. Click Submit","abc","Báo lỗi email không hợp lệ","Medium","Not Run",""
+"TC_CONT_004","Liên hệ / Newsletter","[Edge] Nội dung liên hệ ở giá trị biên","Khách chưa đăng nhập","1. Gửi lần lượt với độ dài theo dữ liệu test","9, 10, 3000, 3001 ký tự","10 và 3000 được chấp nhận; 9 và 3001 báo lỗi","Low","Not Run","Giới hạn 10-3000 là mặc định OpenCart. Nội dung/giới hạn lỗi cần đối chiếu với spec."
+"TC_CONT_005","Liên hệ / Newsletter","[Happy] Đăng ký Newsletter với email hợp lệ","Mở trang chủ trên trình duyệt","1. Cuộn tới ""Stay in the loop""
+2. Nhập email, click Subscribe
+3. Xem tab Network","Email test","Email được gửi lên server và lưu; hiện xác nhận","Medium","Not Run","Dự kiến Fail: mã nguồn trang chỉ đổi chữ nút thành ""Subscribed!"", không gửi request."
+"TC_CONT_006","Liên hệ / Newsletter","[Unhappy] Newsletter với email sai hoặc trống","Mở trang chủ trên trình duyệt","1. Để trống hoặc nhập email sai
+2. Click Subscribe","(rỗng); abc","Trình duyệt báo lỗi, không đăng ký","Medium","Not Run",""
